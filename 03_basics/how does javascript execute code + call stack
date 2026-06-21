@@ -1,0 +1,98 @@
+// Execution context : how js code executed 
+// calls: call stack, In memory, how func goes in memory, how it'll execute, how come out (we'll see in browser, by adding js file in browser & 'll visualize call stack in browser)
+
+// JS Execution context 
+// execution context means how js will run js file, js run file in two phase
+
+{} when we write any code nd give to js then 1st global execution context bnta hai (this will refer to global EC[global EC will be stored in this "this" variable])
+global EC of browser nd node environment is diff , browser global EC is imp nd in browser this value is window object
+all above happens/executed in a thread (& Js is single threaded)
+
+1. Global Execution Context 
+2. Function Execution Context
+3. Eval Execution Context (it a property of global object)
+//(for interview only 2 is enough)
+
+How JS Code executed??
+JS Code runs in 2 phases:-
+1. Memory Phase / Memory Creation Phase / Creation Phase
+2. Execution Phase
+
+1. Memory Creation Phase: In memory creation phase, only memory allocation happens for declared variables etc. No execution happens in this phase 
+
+ex code: 
+1. let val1 = 10
+2. let val2 = 5
+3. function addNum(num1, num2){
+4.    let total = num1+num2
+5.   return total
+6. }
+7. let result1 = addNum(val1, val2)
+8. let result2 = addNum(10, 2)
+
+How this code executed in JS??
+step 1: 1st this happens : Global Execution Phase (also known as global environment)
+any code global execution se run hota hai nd allocate hota hai 'this' k andr 
+
+step 2: Memory Creation Phase: it collects all variables nd keep it in it
+
+val1= undefined (in this phase, all declared variables are called nd undefined are kept inside it)
+val 2 = undefined
+addNum = defination (no value is assigned in addNum, in this defination get stored not undefined)
+defination = (num1, num2){
+    let total = num1+num2
+    return total
+}
+result1=undefined
+result2=undefined
+ the above is 1st cycle (this will happens always mandatory)
+
+Cycle 2 is Execution Phase
+step 3: Execution Phase
+line 1: val1 <--- 10
+line 2: val2 <--- 5
+line 3 to 6: (in addNum nothing will happens coz there is nothing for execution there. from line 3 to 6 nothing for use coz we r already holding its defination nd there is nothing for execution in this)
+line 7: let result1 = addNum(val1, val2) (result1=addNum but addNum is a functionn so addNum will make its seperate execution context)
+addNum ----> box(seperate EC of addNum)  
+box: new variable environment + Execution thread
+jitni bar ye funcs execute hote hai utni bar ye box create hoti hai jisko kehte h new Executional Context. now, memory creation phase and execution phase will happen again in this (for addNum).
+Memory phase for addNum
+val1=undefined
+val2=undefined
+total=undefined
+now will go in, *Execution Context* (in this phase all processing/execution happens for any mathematical variables n all, data manipulation)
+Execution Context 
+num1 -> 10
+num2 -> 5
+total -> 15
+now total is returning back also to the parent execution context (global execution context)
+the new EC that got created, all the above work happened, then that new EC gets deleted also 
+result1=15
+
+for line 8 same separate EC of addNum box will get created 
+in that box: new variable environment + Execution thread
+2 phases of this also:
+Memory Phase:
+val1-> undefined
+val2-> undefined
+total-> undefined
+Execution Phase:
+num1-> 10
+num2-> 2
+total -> 12 
+that this total will return to the global context also
+
+
+CALL STACK
+lifo 
+
+
+
+
+
+
+
+
+
+
+
